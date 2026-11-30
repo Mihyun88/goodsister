@@ -180,7 +180,7 @@
         const SINCHON = /^(창천동|대현동|대신동|신촌동|봉원동|북아현동|충정로2가|충정로3가|합동|미근동|냉천동|연희동|노고산동|신수동|대흥동|염리동|아현동|공덕동|신공덕동|창전동|서교동|동교동|상수동|도화동|용강동)$/;
         F.forEach(f => Object.entries(f.cx).forEach(([id, c]) => {
           if (RK.t === "offi" && !SINCHON.test(c.d)) return;
-          const L = RK.d === "m" ? c.t.filter(x => x[0] >= cut) : c.r.filter(x => x[0] >= cut && (RK.d === "w" ? x[3] > 0 : x[3] === 0));
+          const L = RK.d === "m" ? c.t.filter(x => x[0] >= cut && !x[4]) : c.r.filter(x => x[0] >= cut && (RK.d === "w" ? x[3] > 0 : x[3] === 0));
           if (L.length < 3) return;
           const byA = {}; L.forEach(x => (byA[Math.floor(x[1])] ||= []).push(x));
           const [ar, xs] = Object.entries(byA).sort((a, b) => b[1].length - a[1].length)[0];
@@ -283,7 +283,7 @@
       const nbs = [...new Set(A.gus.flatMap(g => NB[g] || []))].filter(g => !A.gus.includes(g));
       for (const c of T.complexes) {
         const by = {};
-        for (const t of c.t) if (t[0].slice(0, 6) >= from) { const bd = inB("s", t[1]) ? "s" : inB("m", t[1]) ? "m" : "l"; (by[bd + Math.floor(t[1])] ||= []).push(t); }
+        for (const t of c.t) if (t[0].slice(0, 6) >= from && !t[4]) { const bd = inB("s", t[1]) ? "s" : inB("m", t[1]) ? "m" : "l"; (by[bd + Math.floor(t[1])] ||= []).push(t); }
         for (const [k, ts] of Object.entries(by)) {
           const bd = k[0], md = median(ts.map(t => t[2])); if (md > P) continue;
           const r = { c, a: +k.slice(1), med: md, n: ts.length, last: ts[ts.length - 1][0] };

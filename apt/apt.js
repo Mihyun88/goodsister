@@ -88,12 +88,14 @@
 
   function stats(F, c, g) {
     const t = c.t.filter(x => inBand(g, x[1])), r = c.r.filter(x => inBand(g, x[1]));
+    // 대표 가격·범위는 직거래(가족 간 거래 등) 빼고 계산. 직거래만 있으면 그대로 씀. 목록에는 모두 보임
+    const tn = t.filter(x => !x[4]), tm = tn.length ? tn : t, nd = tn.length ? t.length - tn.length : 0;
     const cut6 = monthsBefore(F.tm[1], 6);
-    let t6 = t.filter(x => x[0] >= cut6), tp = "6개월";
-    if (t6.length < 3 && t.length > t6.length) { t6 = t; tp = "1년"; }
+    let t6 = tm.filter(x => x[0] >= cut6), tp = "6개월";
+    if (t6.length < 3 && tm.length > t6.length) { t6 = tm; tp = "1년"; }
     const j = r.filter(x => x[3] === 0), w = r.filter(x => x[3] > 0);
     return { t, r, t6, tp, j, w, sale: med(t6.map(x => x[2])), jeon: med(j.map(x => x[2])), wDep: med(w.map(x => x[2])), wMon: med(w.map(x => x[3])),
-      lo: t.length ? Math.min(...t.map(x => x[2])) : null, hi: t.length ? Math.max(...t.map(x => x[2])) : null };
+      tm, nd, lo: tm.length ? Math.min(...tm.map(x => x[2])) : null, hi: tm.length ? Math.max(...tm.map(x => x[2])) : null };
   }
 
   // ---------- 상세 ----------
@@ -115,14 +117,14 @@
     const rate = S.sale && S.jeon ? Math.round(S.jeon / S.sale * 100) : null;
     const won2 = v => { const s = short(v); return /천$/.test(s) ? s + "만 원" : s + (/[만억]$/.test(s) ? " 원" : ""); };
     // 히어로: 고른 거래 유형의 중간값 + 바로 아래 근거
-    const H = cur.deal === "m" ? { t: "매매 중간값", v: S.sale ? won2(S.sale) : null, n: S.t6.length, p: `최근 ${S.tp}` }
+    const H = cur.deal === "m" ? { t: "매매 중간값", v: S.sale ? won2(S.sale) : null, n: S.t6.length, p: `최근 ${S.tp}`, sub: S.nd ? `직거래 ${S.nd}건은 빼고 계산했어요` : "" }
       : cur.deal === "j" ? { t: "전세 중간값", v: S.jeon ? won2(S.jeon) : null, n: S.j.length, p: "최근 6개월" }
       : { t: "월세 중간값", v: S.w.length ? `월 ${S.wMon}만 원` : null, n: S.w.length, p: `최근 ${offi ? "1년" : "6개월"}`, sub: S.w.length ? `보증금 ${won2(S.wDep)} 기준 · 관리비는 확인 필요` : "" };
     const one = [];
     if (rate) one.push(`전세가율 약 <b>${rate}%</b>`);
     if (S.t6.length) one.push(`매매는 최근 ${S.tp} <b>${S.t6.length}건</b>${S.t6.length < 3 ? "으로 드물어 비교 가능한 건수가 적어요" : ""}`);
     else if (!offi) one.push("최근 1년 매매 신고가 없어요");
-    if (S.lo != null && S.t.length >= 3 && S.hi / S.lo > 1.08) one.push(`1년 동안 <b>${short(S.lo)}~${short(S.hi)}</b> 사이에서 층·향·시점에 따라 차이가 커요`);
+    if (S.lo != null && S.tm.length >= 3 && S.hi / S.lo > 1.08) one.push(`1년 동안 <b>${short(S.lo)}~${short(S.hi)}</b> 사이에서 층·향·시점에 따라 차이가 커요`);
     if (offi && S.w.length) one.push(`월세는 보증금에 따라 크게 달라져서, 보증금이 비슷한 거래끼리 보는 게 정확해요`);
     const list = [...S.t.map(x => ({ k: "m", d: x[0], f: x[3], p: short(x[2]), ar: x[1], x: [x[5] === "입" ? "입주권" : x[5] === "분" ? "분양권" : "", x[4] ? "직거래" : ""].filter(Boolean).join(" · ") })),
       ...S.r.map(x => ({ k: x[3] ? "w" : "j", d: x[0], f: x[4], p: x[3] ? `${short(x[2])} / 월 ${x[3]}만` : short(x[2]), ar: x[1], x: x[5] === 1 ? "신규" : x[5] === 0 ? "갱신" : "" }))]
