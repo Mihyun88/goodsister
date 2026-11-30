@@ -2,7 +2,7 @@
 # 클라우드 작업 공간에서는 apis.data.go.kr 연결이 자주 끊겨서 이쪽으로 옮김.
 # 키: 저장소 Settings → Secrets → Actions 의 DATA_GO_KR_KEY (파일·로그에 쓰지 않음)
 #
-#  - 매주 금요일 07:13 (한국 시간): 최근 2개월 매매·전월세·분양권·입주권 다시 받기
+#  - 매주 금요일 07:13 (한국 시간): 최근 2개월 매매·전월세·분양권·입주권 다시 받기 + 청약 공고
 #  - 매월 2일 05:13 (한국 시간): 실거래 전체(서울 표·단지 시세·오피스텔) + 청약 공고
 #  - 손으로 돌리기: Actions 탭 → data-refresh → Run workflow (mode 선택)
 name: data-refresh
@@ -86,8 +86,8 @@ jobs:
           for i in 1 2 3; do python3 scripts/build_cx.py --region all && break; [ $i = 3 ] && exit 1; sleep 60; done
           for i in 1 2 3; do python3 scripts/build_cx.py --offi-only && break; [ $i = 3 ] && exit 1; sleep 60; done
 
-      - name: 청약 공고 (monthly / apply)
-        if: steps.m.outputs.mode == 'monthly' || steps.m.outputs.mode == 'apply'
+      - name: 청약 공고 (weekly / monthly / apply)
+        if: steps.m.outputs.mode == 'weekly' || steps.m.outputs.mode == 'monthly' || steps.m.outputs.mode == 'apply'
         continue-on-error: true
         run: python3 scripts/build_apply.py
 
