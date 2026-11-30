@@ -1,0 +1,129 @@
+# 국토부·청약홈(공공데이터포털) 자료 받기 — GitHub 서버에서 실행
+# 클라우드 작업 공간에서는 apis.data.go.kr 연결이 자주 끊겨서 이쪽으로 옮김.
+# 키: 저장소 Settings → Secrets → Actions 의 DATA_GO_KR_KEY (파일·로그에 쓰지 않음)
+#
+#  - 매주 금요일 07:13 (한국 시간): 최근 2개월 매매·전월세·분양권·입주권 다시 받기
+#  - 매월 2일 05:13 (한국 시간): 실거래 전체(서울 표·단지 시세·오피스텔) + 청약 공고
+#  - 손으로 돌리기: Actions 탭 → data-refresh → Run workflow (mode 선택)
+name: data-refresh
+
+on:
+  schedule:
+    - cron: "13 22 * * 4"   # 목 22:13 UTC = 금 07:13 KST
+    - cron: "13 20 1 * *"   # 1일 20:13 UTC = 2일 05:13 KST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "weekly(최근 2개월) / monthly(전체+청약) / silv(분양권·입주권 12개월) / apply(청약만)"
+        required: true
+        default: weekly
+        type: choice
+        options: [weekly, monthly, silv, apply]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      WORK: ccr-75ee6780-i259rw
+      CX_RAW: ${{ runner.temp }}/cx_raw
+      CX_CACHE: ${{ runner.temp }}/cx.pkl
+    steps:
+      - name: 키 확인
+        run: |
+          if [ -z "$DATA_GO_KR_KEY" ]; then echo "::error::DATA_GO_KR_KEY 가 저장소 Secrets 에 없어요"; exit 1; fi
+
+      - name: 모드 정하기
+        id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "13 20 1 * *" ]; then m=monthly
+          else m=weekly; fi
+          echo "mode=$m" >> "$GITHUB_OUTPUT"; echo "mode: $m"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 작업 브랜치와 main 중 최신 쪽에서 시작
+        run: |
+          git fetch -q origin main "$WORK"
+          if git merge-base --is-ancestor origin/main "origin/$WORK"; then base="origin/$WORK"; else base=origin/main; fi
+          git checkout -q -B refresh "$base"
+          git log --oneline -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 최근 2개월 다시 받기 (weekly)
+        if: steps.m.outputs.mode == 'weekly'
+        run: |
+          for i in 1 2 3 4 5; do python3 scripts/build_cx.py --recent 2 && exit 0; echo "다시 시도 $i"; sleep 60; done; exit 1
+
+      - name: 분양권·입주권 12개월 (silv)
+        if: steps.m.outputs.mode == 'silv'
+        run: |
+          for i in 1 2 3 4 5; do python3 scripts/build_cx.py --silv-only 12 && exit 0; echo "다시 시도 $i"; sleep 60; done; exit 1
+
+      - name: 서울 실거래 표 (monthly)
+        if: steps.m.outputs.mode == 'monthly'
+        run: |
+          python3 scripts/build_data.py --trade-months 12 --rent-months 6 --households \
+            || python3 scripts/build_data.py --trade-months 12 --rent-months 6
+
+      - name: 단지 시세 아파트 + 오피스텔 (monthly)
+        if: steps.m.outputs.mode == 'monthly'
+        run: |
+          for i in 1 2 3; do python3 scripts/build_cx.py --region all && break; [ $i = 3 ] && exit 1; sleep 60; done
+          for i in 1 2 3; do python3 scripts/build_cx.py --offi-only && break; [ $i = 3 ] && exit 1; sleep 60; done
+
+      - name: 청약 공고 (monthly / apply)
+        if: steps.m.outputs.mode == 'monthly' || steps.m.outputs.mode == 'apply'
+        continue-on-error: true
+        run: python3 scripts/build_apply.py
+
+      - name: 줄어든 데이터 막기 (30% 넘게 줄면 중단)
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          def cnt(src):
+              d = json.loads(src)
+              return len(d.get("rows", d) if isinstance(d, dict) else d)
+          try:
+              old = cnt(subprocess.check_output(["git", "show", "HEAD:tools/data/cx/index.json"]))
+          except Exception:
+              sys.exit(0)
+          new = cnt(open("tools/data/cx/index.json").read())
+          print(f"단지 수 {old:,} → {new:,}")
+          if new < old * 0.7:
+              sys.exit("단지 수가 30% 넘게 줄었어요. 저장하지 않아요.")
+          PY
+
+      - name: 키가 파일에 들어가지 않았는지 확인
+        run: |
+          k5="${DATA_GO_KR_KEY:0:12}"
+          if grep -rqF -- "$k5" tools scripts app apt; then echo "::error::키 일부가 파일에서 발견됨"; exit 1; fi
+
+      - name: 저장하고 사이트에 올리기
+        run: |
+          git add tools/data scripts/households_cache.json
+          if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "실거래 자료 자동 갱신 (${{ steps.m.outputs.mode }}) $(TZ=Asia/Seoul date +%Y.%m.%d)"
+          for i in 1 2 3 4; do
+            git push origin HEAD:main && break
+            git fetch -q origin main && git rebase -q origin/main || exit 1
+            sleep $((i * 5))
+          done
+          git push origin "HEAD:$WORK" || echo "::warning::작업 브랜치는 따로 맞춰야 해요 (main 에는 반영됨)"
+          git log --oneline -1
