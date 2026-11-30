@@ -34,8 +34,8 @@ jobs:
     env:
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       WORK: ccr-75ee6780-i259rw
-      CX_RAW: ${{ runner.temp }}/cx_raw
-      CX_CACHE: ${{ runner.temp }}/cx.pkl
+      CX_RAW: /tmp/cx_raw
+      CX_CACHE: /tmp/cx.pkl
     steps:
       - name: 키 확인
         run: |
