@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.svg">
 <title>착한언니복덕방 링크</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="착한언니복덕방 · 카톡 상담, 잔금 D-day 체크리스트, 무료 부동산 계산기, 블로그를 한 곳에서">
+<meta name="description" content="착한언니복덕방 · 릴스 댓글로 신청한 자료(등기·전세·꿀팁·자취·수리·잔금) 받기, 카톡 친구 추가, 무료 부동산 계산기">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -142,6 +142,39 @@ a.stk:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .office .tel.mail{font-size:18px;margin-top:6px;word-break:break-all}
 footer{text-align:center;color:var(--white);font-size:12.5px;line-height:1.8}
 footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+/* 자료 받기 그리드 (썸네일에 테두리·그림자가 그려져 있어서 이미지만) */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.res{position:relative;display:block;border-radius:16px;transition:transform .12s ease}
+.res:hover{transform:translate(-2px,-2px)}
+.res:active{transform:translate(2px,2px)}
+.res img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px}
+.res .nb{position:absolute;top:-8px;right:-6px;font-family:var(--f-display);font-size:14px;background:var(--butter);border:2px solid var(--ink);border-radius:999px;padding:1px 9px;box-shadow:2px 2px 0 var(--ink)}
+.res .nb.k{background:var(--kakao)}
+/* 카톡 친구 카드 */
+.friend{display:flex;flex-direction:column;gap:10px;background:var(--kakao);padding:18px 18px 16px}
+.friend .hd{display:flex;align-items:center;gap:12px}
+.friend .ic{width:48px;height:48px;flex:none;border-radius:14px;background:var(--ink);display:grid;place-items:center}
+.friend strong{display:block;font-family:var(--f-display);font-weight:400;font-size:21px;line-height:1.25}
+.friend small{display:block;font-size:13.5px;color:#4A4200;margin-top:2px}
+.friend .btn{display:block;text-align:center;font-family:var(--f-display);font-size:19px;background:var(--ink);color:var(--kakao);border-radius:12px;padding:12px;min-height:48px}
+/* 1:1 상담 */
+.consult{padding:14px 16px;display:grid;gap:10px;background:var(--cream)}
+.consult p{margin:0;font-size:14px;color:var(--sub)}
+.consult .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consult .two a{display:flex;flex-direction:column;gap:2px;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--white);box-shadow:2px 2px 0 var(--ink)}
+.consult .two b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.consult .two span{font-size:12.5px;color:var(--sub)}
+.consult .tpl{font-size:13px;background:var(--white);border:1.5px dashed var(--ink);border-radius:10px;padding:8px 10px}
+/* 하단 고정 바 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;justify-content:center;
+  padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(35,28,30,.94);backdrop-filter:blur(6px)}
+.bar a{flex:1;max-width:210px;min-height:48px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:12px;font-family:var(--f-display);font-size:17px}
+.bar .k{background:var(--kakao);color:var(--ink)}
+.bar .f{background:var(--white);color:var(--ink)}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+html{scroll-behavior:smooth}
+#free{scroll-margin-top:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -164,11 +197,45 @@ footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
     </div>
   </header>
 
-  <a class="stk kakao" href="https://pf.kakao.com/_xcxoBxnX" target="_blank" rel="noopener">
-    <span class="ic" aria-hidden="true"><svg width="28" height="26" viewBox="0 0 26 24"><path fill="#FEE500" d="M13 1C6.4 1 1 5.2 1 10.4c0 3.3 2.2 6.2 5.6 7.9l-1.2 4.4c-.1.4.3.7.7.5l5.2-3.4c.6.1 1.1.1 1.7.1 6.6 0 12-4.2 12-9.5S19.6 1 13 1z"/></svg></span>
-    <span><strong>1:1 상담은 카톡으로!</strong><small>예산·출퇴근지·입주일만 보내주세요</small></span>
-    <span class="arr" aria-hidden="true">→</span>
+  <section class="sec" id="free" aria-labelledby="h-get">
+    <h2 id="h-get">📥 댓글로 신청한 자료, 여기서 받기</h2>
+    <div class="grid">
+      <a class="res" href="https://www.notion.so/426f79216746818a8192c38a88ec1d63?utm_source=links&utm_medium=link_in_bio&utm_content=links_deunggi" target="_blank" rel="noopener" data-kw="등기"><img src="img/deunggi.webp" width="480" height="480" alt="등기 자료 받기"><span class="nb">NEW</span></a>
+      <a class="res" href="https://www.notion.so/426f792167468188b011d9e1e3cf6cf3?utm_source=links&utm_medium=link_in_bio&utm_content=links_jeonse" target="_blank" rel="noopener" data-kw="전세"><img src="img/jeonse.webp" width="480" height="480" alt="전세 자료 받기"></a>
+      <a class="res" href="https://www.notion.so/41ff79216746810da4d9c5fb2d8183dd?utm_source=links&utm_medium=link_in_bio&utm_content=links_ggultip" target="_blank" rel="noopener" data-kw="꿀팁"><img src="img/ggultip.webp" width="480" height="480" alt="꿀팁 자료 받기"></a>
+      <a class="res" href="https://www.notion.so/409f7921674681a2abd9e21b6cf59b0a?utm_source=links&utm_medium=link_in_bio&utm_content=links_jachwi" target="_blank" rel="noopener" data-kw="자취"><img src="img/jachwi.webp" width="480" height="480" alt="자취 자료 받기"></a>
+      <a class="res" href="https://pf.kakao.com/_xcxoBxnX/chat?utm_source=links&utm_medium=link_in_bio&utm_content=links_suri" target="_blank" rel="noopener" data-kw="수리"><img src="img/suri.webp" width="480" height="480" alt="수리 자료 받기" loading="lazy"><span class="nb k">카톡으로</span></a>
+      <a class="res" href="https://unnizip.kr/guide/jangeum/?utm_source=links&utm_medium=link_in_bio&utm_content=links_jangeum" target="_blank" rel="noopener" data-kw="잔금"><img src="img/jangeum.webp" width="480" height="480" alt="잔금 자료 받기" loading="lazy"></a>
+    </div>
+  </section>
+
+  <a class="stk friend" href="https://pf.kakao.com/_xcxoBxnX" target="_blank" rel="noopener" data-kakao="card">
+    <span class="hd"><span class="ic" aria-hidden="true"><svg width="28" height="26" viewBox="0 0 26 24"><path fill="#FEE500" d="M13 1C6.4 1 1 5.2 1 10.4c0 3.3 2.2 6.2 5.6 7.9l-1.2 4.4c-.1.4.3.7.7.5l5.2-3.4c.6.1 1.1.1 1.7.1 6.6 0 12-4.2 12-9.5S19.6 1 13 1z"/></svg></span>
+      <span><strong>💛 카톡 친구 추가하면<br>새 자료 제일 먼저 받아요</strong><small>손안의 내 편 부동산 착한언니복덕방</small></span></span>
+    <span class="btn">카톡 친구 추가하기</span>
   </a>
+
+  <section class="sec" aria-labelledby="h-q">
+    <h2 id="h-q">이런 고민 있죠?</h2>
+    <div class="tiles">
+      <a class="stk tile" href="https://unnizip.kr/tools/#rent" target="_blank" rel="noopener"><span class="q">첫 자취인데…</span><span class="a">안전하고 싼 동네 찾기</span><span class="go">동네 추천기 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/tools/#budget" target="_blank" rel="noopener"><span class="q">현금 3억이면?</span><span class="a">서울 어디까지<br>살 수 있나</span><span class="go">예산 계산기 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/apt/"><span class="q">우리 아파트 요즘 얼마?</span><span class="a">매매·전세·월세<br>실거래 한눈에</span><span class="go">우리 아파트 시세 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/tools/#cost" target="_blank" rel="noopener"><span class="q">계약 전에!</span><span class="a">취득세·중개보수 계산</span><span class="go">부대비용 계산기 →</span></a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-cs">
+    <h2 id="h-cs">🏡 집 사고팔 때는 1:1 상담</h2>
+    <div class="stk consult">
+      <p>서울 아파트 매수, 매물 내놓기를 준비 중이라면 공인중개사가 직접 도와드려요.</p>
+      <div class="two">
+        <a href="https://pf.kakao.com/_xcxoBxnX/chat" target="_blank" rel="noopener" data-consult="buy"><b>집 사고 싶어요</b><span>매수 상담</span></a>
+        <a href="https://pf.kakao.com/_xcxoBxnX/chat" target="_blank" rel="noopener" data-consult="sell"><b>집 내놓고 싶어요</b><span>매도·임대 상담</span></a>
+      </div>
+      <div class="tpl">카톡에 이렇게 보내주시면 빨라요<br><b>매수(또는 매도) / 지역 / 예산 / 입주(이사) 희망일</b></div>
+    </div>
+  </section>
 
   <section class="sec" aria-labelledby="h-jg">
     <h2 id="h-jg">잔금 앞두고 있다면</h2>
@@ -190,18 +257,8 @@ footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="h-q">
-    <h2 id="h-q">이런 고민 있죠?</h2>
-    <div class="tiles">
-      <a class="stk tile" href="https://unnizip.kr/tools/#rent" target="_blank" rel="noopener"><span class="q">첫 자취인데…</span><span class="a">안전하고 싼 동네 찾기</span><span class="go">동네 추천기 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/tools/#budget" target="_blank" rel="noopener"><span class="q">현금 3억이면?</span><span class="a">서울 어디까지<br>살 수 있나</span><span class="go">예산 계산기 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/apt/"><span class="q">우리 아파트 요즘 얼마?</span><span class="a">매매·전세·월세<br>실거래 한눈에</span><span class="go">우리 아파트 시세 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/tools/#cost" target="_blank" rel="noopener"><span class="q">계약 전에!</span><span class="a">취득세·중개보수 계산</span><span class="go">부대비용 계산기 →</span></a>
-    </div>
-  </section>
-
   <section class="sec" aria-labelledby="h-free">
-    <h2 id="h-free">무료 자료 <small>릴스 댓글로 받던 그 자료</small></h2>
+    <h2 id="h-free">더 받아 가세요</h2>
     <div class="list">
       <a class="stk row" href="https://app.notion.com/p/400f7921674681089bb8c81fc301e654" target="_blank" rel="noopener">
         <span class="th b" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#231C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="24" height="16" rx="3"/><circle cx="16" cy="17" r="3.5"/><path d="M8 13 V21 M24 13 V21"/></svg></span>
@@ -273,6 +330,10 @@ footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
     <p><a href="../privacy/">개인정보처리방침</a></p>
   </footer>
 </main>
+<nav class="bar" aria-label="빠른 메뉴">
+  <a class="k" href="https://pf.kakao.com/_xcxoBxnX" target="_blank" rel="noopener" data-kakao="bar">💛 카톡 친구 추가</a>
+  <a class="f" href="#free">📥 자료 전체</a>
+</nav>
 <script src="../assets/mail.js?v=20261113"></script>
 </body>
 </html>
