@@ -3,7 +3,7 @@
    - 주소에 ?debug_track=1 을 붙이면 보내는 이벤트를 콘솔에 보여줌
    - 개인정보(이름·전화·카톡 내용)는 보내지 않음. 키워드·버튼 위치만 보냄 */
 (function () {
-  var GA_ID = ""; // 예: "G-XXXXXXXXXX"
+  var GA_ID = "G-N6FYX8P0ET";
   var DEBUG = /[?&]debug_track=1/.test(location.search);
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
