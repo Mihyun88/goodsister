@@ -175,6 +175,9 @@ footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 html{scroll-behavior:smooth}
 #free{scroll-margin-top:12px}
+.res.hit{animation:hit 1.2s ease 2}
+.res.hit::after{content:"";position:absolute;inset:-5px;border:3px solid var(--butter);border-radius:20px;pointer-events:none}
+@keyframes hit{50%{transform:translate(-3px,-3px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -218,10 +221,10 @@ html{scroll-behavior:smooth}
   <section class="sec" aria-labelledby="h-q">
     <h2 id="h-q">이런 고민 있죠?</h2>
     <div class="tiles">
-      <a class="stk tile" href="https://unnizip.kr/tools/#rent" target="_blank" rel="noopener"><span class="q">첫 자취인데…</span><span class="a">안전하고 싼 동네 찾기</span><span class="go">동네 추천기 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/tools/#budget" target="_blank" rel="noopener"><span class="q">현금 3억이면?</span><span class="a">서울 어디까지<br>살 수 있나</span><span class="go">예산 계산기 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/apt/"><span class="q">우리 아파트 요즘 얼마?</span><span class="a">매매·전세·월세<br>실거래 한눈에</span><span class="go">우리 아파트 시세 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/tools/#cost" target="_blank" rel="noopener"><span class="q">계약 전에!</span><span class="a">취득세·중개보수 계산</span><span class="go">부대비용 계산기 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/tools/#rent" target="_blank" rel="noopener" data-tool="rent"><span class="q">첫 자취인데…</span><span class="a">안전하고 싼 동네 찾기</span><span class="go">동네 추천기 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/tools/#budget" target="_blank" rel="noopener" data-tool="budget"><span class="q">현금 3억이면?</span><span class="a">서울 어디까지<br>살 수 있나</span><span class="go">예산 계산기 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/apt/" data-tool="market"><span class="q">우리 아파트 요즘 얼마?</span><span class="a">매매·전세·월세<br>실거래 한눈에</span><span class="go">우리 아파트 시세 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/tools/#cost" target="_blank" rel="noopener" data-tool="cost"><span class="q">계약 전에!</span><span class="a">취득세·중개보수 계산</span><span class="go">부대비용 계산기 →</span></a>
     </div>
   </section>
 
@@ -252,7 +255,7 @@ html{scroll-behavior:smooth}
       <span class="more">잔금 노트 자세히 보기 →</span>
     </a>
     <div class="duo">
-      <a class="stk" href="https://unnizip.kr/tools/jangeum/" target="_blank" rel="noopener"><span class="k">계산기</span><b>잔금일 넣고<br>일정 자동 계산</b></a>
+      <a class="stk" href="https://unnizip.kr/tools/jangeum/" target="_blank" rel="noopener" data-tool="jangeum"><span class="k">계산기</span><b>잔금일 넣고<br>일정 자동 계산</b></a>
       <a class="stk" href="https://app.notion.com/p/414f7921674681d7bbe5f4e36f7f79dd" target="_blank" rel="noopener"><span class="k">노션 템플릿</span><b>잔금 노트 바로 복제하기</b></a>
     </div>
   </section>
@@ -326,7 +329,7 @@ html{scroll-behavior:smooth}
     착한언니복덕방<br>
     <a href="https://www.instagram.com/goodsister4080/" target="_blank" rel="noopener">인스타그램</a> ·
     <a href="https://blog.naver.com/ellarang" target="_blank" rel="noopener">블로그</a> ·
-    <a href="https://pf.kakao.com/_xcxoBxnX" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a href="https://pf.kakao.com/_xcxoBxnX" target="_blank" rel="noopener" data-kakao="footer">카카오톡 채널</a>
     <p><a href="../privacy/">개인정보처리방침</a></p>
   </footer>
 </main>
@@ -335,5 +338,12 @@ html{scroll-behavior:smooth}
   <a class="f" href="#free">📥 자료 전체</a>
 </nav>
 <script src="../assets/mail.js?v=20261113"></script>
+<script src="../assets/track.js?v=20261201"></script>
+<script>
+/* 릴스에서 온 링크(utm_content=reel_키워드)면 그 자료 카드를 바로 보여주기 */
+(function(){var m=/[?&]utm_content=reel_([a-z]+)/.exec(location.search);if(!m)return;
+var el=document.querySelector('.res img[src="img/'+m[1]+'.webp"]');if(!el)return;el=el.parentNode;el.classList.add('hit');
+setTimeout(function(){el.scrollIntoView({block:'center'})},150);})();
+</script>
 </body>
 </html>
