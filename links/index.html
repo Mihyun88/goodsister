@@ -165,6 +165,29 @@ footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .consult .two b{font-family:var(--f-display);font-weight:400;font-size:18px}
 .consult .two span{font-size:12.5px;color:var(--sub)}
 .consult .tpl{font-size:13px;background:var(--white);border:1.5px dashed var(--ink);border-radius:10px;padding:8px 10px}
+/* 키워드 검색 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.find{display:flex;gap:8px}
+.find input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:16px;border:2.5px solid var(--ink);border-radius:14px;padding:0 14px;background:var(--white);box-shadow:var(--shadow);color:var(--ink)}
+.find input:focus{outline:3px solid var(--butter);outline-offset:1px}
+.find button{flex:none;width:54px;min-height:50px;font-size:20px;border:2.5px solid var(--ink);border-radius:14px;background:var(--butter);box-shadow:var(--shadow);cursor:pointer}
+.findmsg{margin:0;background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.findmsg a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 상황 탭 */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs button{min-height:48px;font-family:var(--f-display);font-size:17px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.tiles .span2{grid-column:1/-1}
+.tiles[hidden]{display:none}
+/* 접기 */
+.acc{background:var(--cream);padding:0;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-family:var(--f-display);font-size:18px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"＋";font-family:var(--f-body);font-weight:700}
+.acc[open] summary::after{content:"－"}
+.acc > .list,.acc > .office{padding:0 14px 14px}
+.acc .office{padding:10px 2px;display:grid;gap:3px;background:none}
+.acc .office + .office{border-top:1.5px dashed rgba(35,28,30,.3)}
 /* 하단 고정 바 */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;justify-content:center;
   padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));
@@ -202,6 +225,12 @@ html{scroll-behavior:smooth}
 
   <section class="sec" id="free" aria-labelledby="h-get">
     <h2 id="h-get">📥 댓글로 신청한 자료, 여기서 받기</h2>
+    <form class="find" role="search" action="#free">
+      <label for="kw" class="sr">릴스에서 본 키워드</label>
+      <input id="kw" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="릴스에서 본 키워드 (예: 등기)">
+      <button type="submit" aria-label="찾기">🔍</button>
+    </form>
+    <p class="findmsg" id="findmsg" role="status" hidden></p>
     <div class="grid">
       <a class="res" href="https://www.notion.so/426f79216746818a8192c38a88ec1d63?utm_source=links&utm_medium=link_in_bio&utm_content=links_deunggi" target="_blank" rel="noopener" data-kw="등기"><img src="img/deunggi.webp" width="480" height="480" alt="등기 자료 받기"><span class="nb">NEW</span></a>
       <a class="res" href="https://www.notion.so/426f792167468188b011d9e1e3cf6cf3?utm_source=links&utm_medium=link_in_bio&utm_content=links_jeonse" target="_blank" rel="noopener" data-kw="전세"><img src="img/jeonse.webp" width="480" height="480" alt="전세 자료 받기"></a>
@@ -219,12 +248,45 @@ html{scroll-behavior:smooth}
   </a>
 
   <section class="sec" aria-labelledby="h-q">
-    <h2 id="h-q">이런 고민 있죠?</h2>
-    <div class="tiles">
+    <h2 id="h-q">어떤 상황이세요?</h2>
+    <div class="tabs" role="tablist" aria-label="상황 고르기">
+      <button type="button" role="tab" id="tb-rent" aria-controls="pn-rent" aria-selected="true">전세·월세</button>
+      <button type="button" role="tab" id="tb-buy" aria-controls="pn-buy" aria-selected="false" tabindex="-1">집 사기</button>
+      <button type="button" role="tab" id="tb-sell" aria-controls="pn-sell" aria-selected="false" tabindex="-1">집 팔기</button>
+    </div>
+    <div class="tiles" role="tabpanel" id="pn-rent" aria-labelledby="tb-rent">
       <a class="stk tile" href="https://unnizip.kr/tools/#rent" target="_blank" rel="noopener" data-tool="rent"><span class="q">첫 자취인데…</span><span class="a">안전하고 싼 동네 찾기</span><span class="go">동네 추천기 →</span></a>
-      <a class="stk tile" href="https://unnizip.kr/tools/#budget" target="_blank" rel="noopener" data-tool="budget"><span class="q">현금 3억이면?</span><span class="a">서울 어디까지<br>살 수 있나</span><span class="go">예산 계산기 →</span></a>
       <a class="stk tile" href="https://unnizip.kr/apt/" data-tool="market"><span class="q">우리 아파트 요즘 얼마?</span><span class="a">매매·전세·월세<br>실거래 한눈에</span><span class="go">우리 아파트 시세 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/check/?t=jachwi" target="_blank" rel="noopener" data-tool="check_jachwi"><span class="q">방 보러 가기 전!</span><span class="a">자취방 계약<br>체크리스트</span><span class="go">체크리스트 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/check/?t=imjang" target="_blank" rel="noopener" data-tool="check_imjang"><span class="q">집 보러 가요</span><span class="a">임장 체크리스트</span><span class="go">체크리스트 →</span></a>
+    </div>
+    <div class="tiles" role="tabpanel" id="pn-buy" aria-labelledby="tb-buy" hidden>
+      <a class="stk tile" href="https://unnizip.kr/tools/#budget" target="_blank" rel="noopener" data-tool="budget"><span class="q">현금 3억이면?</span><span class="a">서울 어디까지<br>살 수 있나</span><span class="go">예산 계산기 →</span></a>
       <a class="stk tile" href="https://unnizip.kr/tools/#cost" target="_blank" rel="noopener" data-tool="cost"><span class="q">계약 전에!</span><span class="a">취득세·중개보수 계산</span><span class="go">부대비용 계산기 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/apt/" data-tool="market_buy"><span class="q">우리 아파트 요즘 얼마?</span><span class="a">매매·전세·월세<br>실거래 한눈에</span><span class="go">우리 아파트 시세 →</span></a>
+      <a class="stk tile" href="https://unnizip.kr/check/?t=imjang" target="_blank" rel="noopener" data-tool="check_imjang_buy"><span class="q">집 보러 가요</span><span class="a">임장 체크리스트</span><span class="go">체크리스트 →</span></a>
+      <div class="span2">
+    <div class="duo">
+      <a class="stk" href="https://unnizip.kr/tools/jangeum/" target="_blank" rel="noopener" data-tool="jangeum"><span class="k">계산기</span><b>잔금일 넣고<br>일정 자동 계산</b></a>
+      <a class="stk" href="https://app.notion.com/p/414f7921674681d7bbe5f4e36f7f79dd" target="_blank" rel="noopener"><span class="k">노션 템플릿</span><b>잔금 노트 바로 복제하기</b></a>
+    </div>
+      </div>
+      <div class="list span2">
+      <a class="stk row" href="https://app.notion.com/p/400f7921674681089bb8c81fc301e654" target="_blank" rel="noopener">
+        <span class="th b" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#231C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="24" height="16" rx="3"/><circle cx="16" cy="17" r="3.5"/><path d="M8 13 V21 M24 13 V21"/></svg></span>
+        <span class="t"><strong>첫 집, 내 현금으로 어디까지?</strong><small>현금·소득으로 살 수 있는 범위 정리</small></span>
+        <span class="pill">첫 집</span>
+      </a>
+      <a class="stk row" href="https://unnizip.kr/app/#apply">
+        <span class="th" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#231C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="21" rx="3"/><path d="M5 12 H27 M11 3 V8 M21 3 V8 M10 18 H13 M15 18 H18 M20 18 H22 M10 22 H13 M15 22 H18"/></svg></span>
+        <span class="t"><strong>이번 달 청약, 뭐 넣어볼까?</strong><small>접수일·지역·분양가 한눈에 · 청약홈 공고로 매달 업데이트</small></span>
+        <span class="pill hot">매달</span>
+      </a>
+      </div>
+    </div>
+    <div class="tiles" role="tabpanel" id="pn-sell" aria-labelledby="tb-sell" hidden>
+      <a class="stk tile" href="https://unnizip.kr/apt/" data-tool="market_sell"><span class="q">내놓기 전에</span><span class="a">우리 단지<br>최근 실거래 보기</span><span class="go">우리 아파트 시세 →</span></a>
+      <a class="stk tile" href="https://pf.kakao.com/_xcxoBxnX/chat" target="_blank" rel="noopener" data-consult="sell"><span class="q">얼마에 내놓죠?</span><span class="a">시세 보고<br>같이 정하기</span><span class="go">매도·임대 상담 →</span></a>
     </div>
   </section>
 
@@ -240,45 +302,25 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="h-jg">
-    <h2 id="h-jg">잔금 앞두고 있다면</h2>
-    <a class="stk pad" href="https://unnizip.kr/guide/jangeum/" target="_blank" rel="noopener">
-      <div class="pad-head"><span class="chip">무료 자료 · 저장 필수</span><span class="stamp" aria-hidden="true">D-30</span></div>
-      <h3>집 살 때 <mark>진짜 드는 돈</mark> + 잔금 30일 체크리스트</h3>
-      <p>집값 외에 5~10%는 따로 잡아두세요. 취득세부터 잔금날 아침 시간표까지.</p>
-      <div class="lines" aria-hidden="true">
-        <div><span class="d">D-30</span><span class="ck on"></span><span>대출 은행 2곳 이상 상담·신청</span></div>
-        <div><span class="d">D-14</span><span class="ck on"></span><span>대출 실행 <b>시간</b>까지 확인</span></div>
-        <div><span class="d">D-7</span><span class="ck"></span><span>고액 이체 되는 계좌인지 확인</span></div>
-        <div><span class="d">D-day</span><span class="ck"></span><span>송금 전 등기부등본 다시 발급</span></div>
+  <div class="ribbon" aria-label="중개 지역: 이대, 신촌, 아현, 대흥, 공덕, 마포, 합정, 망원, 연희, 북아현">
+    <div class="track" aria-hidden="true">
+      <span>이대</span><span>신촌</span><span>아현</span><span>대흥</span><span>공덕</span><span>마포</span><span>합정</span><span>망원</span><span>연희</span><span>북아현</span>
+      <span>이대</span><span>신촌</span><span>아현</span><span>대흥</span><span>공덕</span><span>마포</span><span>합정</span><span>망원</span><span>연희</span><span>북아현</span>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="h-more">
+    <h2 id="h-more">더 보기</h2>
+    <details class="stk acc">
+      <summary>📍 사무실 2곳 · 전화</summary>
+      <div class="list">
+        <div class="office"><span class="lbl">이대·신촌점</span><span class="addr">신촌자이엘라부동산 · 서대문구 대현동 104-36 B101호</span><a class="tel" href="tel:023644080">02-364-4080</a></div>
+        <div class="office"><span class="lbl">마포점</span><span class="addr">마포그랑자이(착한언니)부동산 · 마포구 대흥로 175 상가4동 102호</span><a class="tel" href="tel:027073434">02-707-3434</a></div>
       </div>
-      <span class="more">잔금 노트 자세히 보기 →</span>
-    </a>
-    <div class="duo">
-      <a class="stk" href="https://unnizip.kr/tools/jangeum/" target="_blank" rel="noopener" data-tool="jangeum"><span class="k">계산기</span><b>잔금일 넣고<br>일정 자동 계산</b></a>
-      <a class="stk" href="https://app.notion.com/p/414f7921674681d7bbe5f4e36f7f79dd" target="_blank" rel="noopener"><span class="k">노션 템플릿</span><b>잔금 노트 바로 복제하기</b></a>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-free">
-    <h2 id="h-free">더 받아 가세요</h2>
-    <div class="list">
-      <a class="stk row" href="https://app.notion.com/p/400f7921674681089bb8c81fc301e654" target="_blank" rel="noopener">
-        <span class="th b" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#231C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="24" height="16" rx="3"/><circle cx="16" cy="17" r="3.5"/><path d="M8 13 V21 M24 13 V21"/></svg></span>
-        <span class="t"><strong>첫 집, 내 현금으로 어디까지?</strong><small>현금·소득으로 살 수 있는 범위 정리</small></span>
-        <span class="pill">첫 집</span>
-      </a>
-      <a class="stk row" href="https://unnizip.kr/app/#apply">
-        <span class="th" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#231C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="21" rx="3"/><path d="M5 12 H27 M11 3 V8 M21 3 V8 M10 18 H13 M15 18 H18 M20 18 H22 M10 22 H13 M15 22 H18"/></svg></span>
-        <span class="t"><strong>이번 달 청약, 뭐 넣어볼까?</strong><small>접수일·지역·분양가 한눈에 · 청약홈 공고로 매달 업데이트</small></span>
-        <span class="pill hot">매달</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-links">
-    <h2 id="h-links">착한언니 바로가기</h2>
-    <div class="list">
+    </details>
+    <details class="stk acc">
+      <summary>📈 시황 · 뉴스 · 블로그</summary>
+      <div class="list">
       <a class="stk row" href="https://unnizip.kr/app/">
         <span class="th k" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 L32 18 L54 40"/><path d="M43 27 V12 H49 V33"/><path d="M18 33 V52 H46 V33"/></g></svg></span>
         <span class="t"><strong>착한언니 홈 시작하기</strong><small>단지 시세 검색 · 내 예산 진단 · 청약 · 뉴스 한 번에</small></span>
@@ -299,30 +341,15 @@ html{scroll-behavior:smooth}
         <span class="t"><strong>네이버 블로그</strong><small>현장에서 매일 받는 질문을 글로</small></span>
         <span class="pill">이웃추가</span>
       </a>
-    </div>
-  </section>
-
-  <div class="ribbon" aria-label="중개 지역: 이대, 신촌, 아현, 대흥, 공덕, 마포, 합정, 망원, 연희, 북아현">
-    <div class="track" aria-hidden="true">
-      <span>이대</span><span>신촌</span><span>아현</span><span>대흥</span><span>공덕</span><span>마포</span><span>합정</span><span>망원</span><span>연희</span><span>북아현</span>
-      <span>이대</span><span>신촌</span><span>아현</span><span>대흥</span><span>공덕</span><span>마포</span><span>합정</span><span>망원</span><span>연희</span><span>북아현</span>
-    </div>
-  </div>
-
-  <section class="sec" aria-labelledby="h-office">
-    <h2 id="h-office">사무실로 놀러 오세요</h2>
-    <div class="list">
-      <div class="stk office"><span class="lbl">이대·신촌점</span><span class="addr">신촌자이엘라부동산 · 서대문구 대현동 104-36 B101호</span><a class="tel" href="tel:023644080">02-364-4080</a></div>
-      <div class="stk office"><span class="lbl">마포점</span><span class="addr">마포그랑자이(착한언니)부동산 · 마포구 대흥로 175 상가4동 102호</span><a class="tel" href="tel:027073434">02-707-3434</a></div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-biz">
-    <div class="stk office biz">
-      <span class="lbl" id="h-biz">협업·비즈니스 문의</span>
-      <span class="addr">광고·제휴·강의·콘텐츠 협업 제안을 받아요</span>
-      <button type="button" class="mailbtn" data-mail="dbsaus|naver|com">✉️ 메일 주소 보기</button>
-    </div>
+      </div>
+    </details>
+    <details class="stk acc">
+      <summary>🤝 협업·비즈니스 문의</summary>
+      <div class="office biz">
+        <span class="addr">광고·제휴·강의·콘텐츠 협업 제안을 받아요</span>
+        <button type="button" class="mailbtn" data-mail="dbsaus|naver|com">✉️ 메일 주소 보기</button>
+      </div>
+    </details>
   </section>
 
   <footer>
@@ -338,6 +365,26 @@ html{scroll-behavior:smooth}
   <a class="f" href="#free">📥 자료 전체</a>
 </nav>
 <script src="../assets/mail.js?v=20261113"></script>
+<script>
+(function(){
+/* 상황 탭 */
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
+ window.gsTrack&&gsTrack('pick_situation',{situation:t.id.slice(3)});}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();pick(n);}});});
+/* 키워드 검색: 댓글 키워드 → 자료 카드 */
+var AL={'등기':'등기','등기부':'등기','등기부등본':'등기','신탁':'등기','근생':'등기','전세':'전세','전세사기':'전세','보증금':'전세','보증보험':'전세','확정일자':'전세','꿀팁':'꿀팁','이사':'꿀팁','이사비':'꿀팁','자취':'자취','자취방':'자취','원룸':'자취','월세':'자취','첫자취':'자취','수리':'수리','하자':'수리','보일러':'수리','누수':'수리','곰팡이':'수리','잔금':'잔금','취득세':'잔금','체크리스트':'잔금','대출':'잔금'};
+var f=document.querySelector('.find'),inp=document.getElementById('kw'),msg=document.getElementById('findmsg');
+f.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.replace(/\s+/g,'');if(!q)return;
+ var k=AL[q]||Object.keys(AL).filter(function(a){return q.indexOf(a)>=0||a.indexOf(q)>=0;}).map(function(a){return AL[a]})[0];
+ var el=k&&document.querySelector('.res[data-kw="'+k+'"]');
+ document.querySelectorAll('.res.hit').forEach(function(x){x.classList.remove('hit')});
+ window.gsTrack&&gsTrack('search_keyword',{keyword:q.slice(0,30),found:el?'Y':'N'});
+ if(el){msg.hidden=false;msg.innerHTML='「'+k+'」 자료 찾았어요 👇 눌러서 받아 가세요';void el.offsetWidth;el.classList.add('hit');el.scrollIntoView({block:'center'});inp.blur();}
+ else{msg.hidden=false;msg.innerHTML='아직 「'+q.replace(/[<>&"]/g,'')+'」 자료는 없어요. <a href="https://pf.kakao.com/_xcxoBxnX/chat" target="_blank" rel="noopener" data-kakao="search">카톡으로 물어보기 →</a>';}
+});
+})();
+</script>
 <script src="../assets/track.js?v=20261201b"></script>
 <script>
 /* 릴스에서 온 링크(utm_content=reel_키워드)면 그 자료 카드를 바로 보여주기 */
