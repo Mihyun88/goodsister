@@ -171,6 +171,7 @@ footer a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .find input{flex:1;min-width:0;min-height:50px;font:inherit;font-size:16px;border:2.5px solid var(--ink);border-radius:14px;padding:0 14px;background:var(--white);box-shadow:var(--shadow);color:var(--ink)}
 .find input:focus{outline:3px solid var(--butter);outline-offset:1px}
 .find button{flex:none;width:54px;min-height:50px;font-size:20px;border:2.5px solid var(--ink);border-radius:14px;background:var(--butter);box-shadow:var(--shadow);cursor:pointer}
+.follow{margin:0;font-size:15px;line-height:1.5;background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:9px 12px;box-shadow:2px 2px 0 var(--ink)}
 .findmsg{margin:0;background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:14.5px}
 .findmsg a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 상황 탭 */
@@ -225,14 +226,16 @@ html{scroll-behavior:smooth}
 
   <section class="sec" id="free" aria-labelledby="h-get">
     <h2 id="h-get">📥 댓글로 신청한 자료, 여기서 받기</h2>
+    <p class="follow">💛 팔로우해 두시면 프로필 링크에서 <b>언제든</b> 자료를 다시 볼 수 있어요</p>
     <form class="find" role="search" action="#free">
       <label for="kw" class="sr">릴스에서 본 키워드</label>
-      <input id="kw" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="릴스에서 본 키워드 (예: 등기)">
+      <input id="kw" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="릴스에서 본 키워드 (예: 증여)">
       <button type="submit" aria-label="찾기">🔍</button>
     </form>
     <p class="findmsg" id="findmsg" role="status" hidden></p>
     <div class="grid">
-      <a class="res" href="https://www.notion.so/426f79216746818a8192c38a88ec1d63?utm_source=links&utm_medium=link_in_bio&utm_content=links_deunggi" target="_blank" rel="noopener" data-kw="등기"><img src="img/deunggi.webp" width="480" height="480" alt="등기 자료 받기"><span class="nb">NEW</span></a>
+      <a class="res" href="https://www.notion.so/42af7921674681438e90c9fbeabb0b65?utm_source=links&utm_medium=link_in_bio&utm_content=links_jeungyeo" target="_blank" rel="noopener" data-kw="증여"><img src="img/jeungyeo.webp" width="480" height="480" alt="증여 자료 받기"><span class="nb">NEW</span></a>
+      <a class="res" href="https://www.notion.so/426f79216746818a8192c38a88ec1d63?utm_source=links&utm_medium=link_in_bio&utm_content=links_deunggi" target="_blank" rel="noopener" data-kw="등기"><img src="img/deunggi.webp" width="480" height="480" alt="등기 자료 받기"></a>
       <a class="res" href="https://www.notion.so/426f792167468188b011d9e1e3cf6cf3?utm_source=links&utm_medium=link_in_bio&utm_content=links_jeonse" target="_blank" rel="noopener" data-kw="전세"><img src="img/jeonse.webp" width="480" height="480" alt="전세 자료 받기"></a>
       <a class="res" href="https://www.notion.so/41ff79216746810da4d9c5fb2d8183dd?utm_source=links&utm_medium=link_in_bio&utm_content=links_ggultip" target="_blank" rel="noopener" data-kw="꿀팁"><img src="img/ggultip.webp" width="480" height="480" alt="꿀팁 자료 받기"></a>
       <a class="res" href="https://www.notion.so/409f7921674681a2abd9e21b6cf59b0a?utm_source=links&utm_medium=link_in_bio&utm_content=links_jachwi" target="_blank" rel="noopener" data-kw="자취"><img src="img/jachwi.webp" width="480" height="480" alt="자취 자료 받기"></a>
@@ -373,7 +376,7 @@ function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-sele
  window.gsTrack&&gsTrack('pick_situation',{situation:t.id.slice(3)});}
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();pick(n);}});});
 /* 키워드 검색: 댓글 키워드 → 자료 카드 */
-var AL={'등기':'등기','등기부':'등기','등기부등본':'등기','신탁':'등기','근생':'등기','전세':'전세','전세사기':'전세','보증금':'전세','보증보험':'전세','확정일자':'전세','꿀팁':'꿀팁','이사':'꿀팁','이사비':'꿀팁','자취':'자취','자취방':'자취','원룸':'자취','월세':'자취','첫자취':'자취','수리':'수리','하자':'수리','보일러':'수리','누수':'수리','곰팡이':'수리','잔금':'잔금','취득세':'잔금','체크리스트':'잔금','대출':'잔금'};
+var AL={'증여':'증여','부모님':'증여','결혼':'증여','혼인':'증여','증여세':'증여','혼인공제':'증여','등기':'등기','등기부':'등기','등기부등본':'등기','신탁':'등기','근생':'등기','전세':'전세','전세사기':'전세','보증금':'전세','보증보험':'전세','확정일자':'전세','꿀팁':'꿀팁','이사':'꿀팁','이사비':'꿀팁','자취':'자취','자취방':'자취','원룸':'자취','월세':'자취','첫자취':'자취','수리':'수리','하자':'수리','보일러':'수리','누수':'수리','곰팡이':'수리','잔금':'잔금','취득세':'잔금','체크리스트':'잔금','대출':'잔금'};
 var f=document.querySelector('.find'),inp=document.getElementById('kw'),msg=document.getElementById('findmsg');
 f.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.replace(/\s+/g,'');if(!q)return;
  var k=AL[q]||Object.keys(AL).filter(function(a){return q.indexOf(a)>=0||a.indexOf(q)>=0;}).map(function(a){return AL[a]})[0];
