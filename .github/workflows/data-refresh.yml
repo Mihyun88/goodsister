@@ -16,11 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "weekly(최근 2개월) / monthly(전체+청약) / silv(분양권·입주권 12개월) / apply(청약만)"
+        description: "weekly(최근 2개월+시황) / monthly(전체+청약) / silv(분양권·입주권 12개월) / apply(청약만) / market(부동산원 시황만)"
         required: true
         default: weekly
         type: choice
-        options: [weekly, monthly, silv, apply]
+        options: [weekly, monthly, silv, apply, market]
 
 permissions:
   contents: write
@@ -35,6 +35,7 @@ jobs:
     timeout-minutes: 240
     env:
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      RONE_KEY: ${{ secrets.RONE_KEY }}
       WORK: ccr-75ee6780-i259rw
       CX_RAW: /tmp/cx_raw
       CX_CACHE: /tmp/cx.pkl
@@ -93,6 +94,15 @@ jobs:
         continue-on-error: true
         run: python3 scripts/build_apply.py
 
+      - name: 부동산원 주간 시황 (weekly / market)
+        # 클라우드 작업 공간에서는 R-ONE(reb.or.kr) 연결이 끊겨서 여기서 받음. 키: Secrets 의 RONE_KEY
+        if: steps.m.outputs.mode == 'weekly' || steps.m.outputs.mode == 'market'
+        continue-on-error: true
+        run: |
+          curl -s -o /dev/null -m 30 -w "reb.or.kr 연결: HTTP %{http_code}\n" "https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do?Type=json&pSize=1" || echo "reb.or.kr 연결 실패"
+          if [ -z "$RONE_KEY" ]; then echo "::warning::RONE_KEY 가 저장소 Secrets 에 없어서 시황은 건너뜀"; exit 0; fi
+          python3 scripts/build_market.py --weeks 26
+
       - name: 줄어든 데이터 막기 (30% 넘게 줄면 중단)
         run: |
           python3 - <<'PY'
@@ -112,8 +122,10 @@ jobs:
 
       - name: 키가 파일에 들어가지 않았는지 확인
         run: |
-          k5="${DATA_GO_KR_KEY:0:12}"
-          if grep -rqF -- "$k5" tools scripts app apt; then echo "::error::키 일부가 파일에서 발견됨"; exit 1; fi
+          for k in "${DATA_GO_KR_KEY:0:12}" "${RONE_KEY:0:12}"; do
+            [ -z "$k" ] && continue
+            if grep -rqF -- "$k" tools scripts app apt; then echo "::error::키 일부가 파일에서 발견됨"; exit 1; fi
+          done
 
       - name: 저장하고 사이트에 올리기
         run: |
