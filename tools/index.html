@@ -143,11 +143,12 @@
         <label data-house>이 집을 사면 내 주택 수
           <select name="homes"><option value="1">1주택 (무주택에서 첫 집)</option><option value="2">2주택</option><option value="3">3주택</option><option value="4">4주택 이상</option></select></label>
         <label class="row" data-house><input type="checkbox" name="adj" checked> 조정대상지역 (서울 전역)</label>
-        <label data-house>취득세 감면
+        <label data-m="buy">취득세 감면
           <select name="relief">
             <option value="">해당 없음</option>
-            <option value="first">생애최초 주택 (한도 200만 원)</option>
-            <option value="small">생애최초 · 소형주택 (한도 300만 원, 아파트 제외 등 요건)</option>
+            <option value="first">생애최초 · 40세 이상 (한도 200만 원)</option>
+            <option value="young">생애최초 · 40세 미만 (한도 300만 원)</option>
+            <option value="small">생애최초 · 소형 (한도 300만 원, 전용 60㎡ 이하·아파트 제외)</option>
             <option value="birth">출산·양육 가구 (한도 500만 원, 출산 전 1년~후 5년)</option>
           </select></label>
         <details class="adv"><summary>등기비용 세부 설정</summary>
@@ -226,7 +227,7 @@
 <script src="market-ui.js?v=20261112b"></script>
 <script src="news-ui.js?v=20261110d"></script>
 <script src="timeline-ui.js?v=20261110d"></script>
-<script src="cost.js?v=20261120"></script>
+<script src="cost.js?v=20270102"></script>
 <script src="share.js?v=20261110d"></script>
 <script src="../assets/icons.js?v=20261121b"></script>
 <script src="../assets/v2nav.js?v=20261122b"></script>
